@@ -34,6 +34,9 @@ export function Chapter({ chapter }: { chapter: Record }) {
       <a className="brass" href="#/index">
         Browse island index
       </a>
+      <a className="brass" href={'#/sail/' + chapter.id}>
+        Sail to this harbor
+      </a>
     </article>
   )
 }

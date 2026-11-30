@@ -32,3 +32,11 @@ Persist versioned IDs and settings only. Validate and migrate on read, recover f
 React mounts with createRoot. Vite builds the TypeScript entry and Tailwind v4 uses the Vite plugin plus CSS @theme. Vitest runs non-watch. [React](https://react.dev/reference/react-dom/client/createRoot) · [Vite](https://vite.dev/guide/) · [Tailwind](https://tailwindcss.com/docs/installation/using-vite) · [Vitest](https://vitest.dev/guide/)
 
 Deferred integrations retain their specified owners. Recheck compatibility when installing each package. [PixiJS v8 Application](https://pixijs.com/8.x/guides/components/application) · [Motion for React](https://motion.dev/docs/react) · [Zustand persist](https://zustand.docs.pmnd.rs/reference/middlewares/persist) · [Howler](https://github.com/goldfire/howler.js) · [Vite PWA](https://vite-pwa-org.netlify.app/guide/)
+
+## Phase 1 implementation
+
+One in-memory Voyage owned by the React root survives route changes. Its world coordinates, shoal collisions, acceleration, heading, bounded camera, 96-unit discovery cells and automatic courses are independent of rendering. Each travel path uses the same berth and observation functions. Hash routes support sail and sail/<chapter-id> alongside the original atlas.
+
+The dynamically imported sea renderer owns one PixiJS 8.23.0 Application, a private ticker, island textures and temporary drawing canvases. AbortSignal handles obsolete initialization, input listeners and destruction. ResizeObserver fits the viewport. Off-screen islands skip rendering and resolution is capped at 1.6 DPR. Hidden documents stop the ticker. Native dialogs pause simulation. React receives navigation and frame timing samples roughly five times per simulated second. Still navigation and graphics failure retain the same model and DOM travel controls.
+
+World light follows the eight-minute fictional cycle while relationship day counts use civil calendar dates. The opening date, names and stats remain draft. Persistent progress belongs to Phase 2. API verification used the installed types and the [official PixiJS Application guide](https://pixijs.com/8.x/guides/components/application).

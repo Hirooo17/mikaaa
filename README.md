@@ -1,6 +1,6 @@
 # The Voyage of Us
 
-An illustrated sailing game in development. Phase 0 opens on a sea chart. Select one of four opening-water markers or use **Island index** to read any of the sixteen fictional chapter briefs. Browser Back returns to the previous view. The address can be bookmarked. Exploration progress and gameplay saves begin with the playable phases.
+Open **Take the helm** on the atlas. Steer with WASD, arrows, the touch helm or a tap on the sea. Drop anchor near a harbor, read its chapter notes and weigh anchor to depart. M opens direct travel, J opens the journal, and Escape opens settings. The timeline jumps to any month. The session survives trips to the atlas. Reload starts fresh until Phase 2 autosave.
 
 ## Run locally
 
@@ -10,10 +10,10 @@ Use Node 24.12 or later and npm. From this directory run `npm ci` once, then `np
 |---|---|
 | `npm run validate` | Check the public sample registry and public file allowlist |
 | `npm run typecheck` / `npm run lint` | Strict TypeScript / ESLint |
-| `npm test` | Non-watch foundation tests |
+| `npm test` | Foundation and sailing tests |
 | `npm run build` | Validate the sample, typecheck and create local dist |
 | `npm run preview` | Inspect dist locally |
-| `npm exec -- playwright test` | After build, smoke-test dist in installed Chrome and refresh the three atlas screenshots |
+| `npm exec -- playwright test` | After build, smoke-test dist in installed Chrome and refresh atlas and sailing screenshots in three viewports |
 | `npm run validate:gift` | Editorial readiness check, expected to fail for drafts |
 
 ## Continue development

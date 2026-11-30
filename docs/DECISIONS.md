@@ -12,3 +12,7 @@
 | TODO(hero) Select hosting protection before private integration | The public sample validator rejects populated personal fields. Do not bypass it to preview real memories. |
 
 No conflict between the two repository briefs was found. The sixteen-month range denotes calendar chapters. December 2026 remains a draft release chapter.
+
+## Sailing decisions
+
+Keep the atlas as the entry. Direct chapter links travel to the requested berth, including undiscovered islands. Charting a coast, anchoring, and future shore progress are separate events. Anchored visitors can open the existing notes. The full shore scene begins in Phase 2. The original procedural landmarks follow registry order. TODO(hero) review sailing feel and landmark scale before the September shore slice.

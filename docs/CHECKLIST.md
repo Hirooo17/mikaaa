@@ -12,14 +12,14 @@ The phase order and acceptance rules come from PROJECT_SPEC.md. Each phase ends 
 
 ## 1 · Sailing core
 
-- [ ] World coordinates, 6–8-screen ocean, Memory Current and 16 island silhouettes; free-order exploration.
-- [ ] Pixi v8 init/teardown, ship acceleration, turning inertia, wake, sail speed and bobbing.
-- [ ] Keyboard steering, click/tap to sail, mobile joystick, optional haptics, zoom, pointer cancellation and blur reset.
-- [ ] Camera bounds, proximity prompt and playable arrival/departure loop; direct travel clears local fog.
-- [ ] Compass, minimap, current month, honest elapsed-time placeholders, collectibles, shortcuts, map and timeline.
-- [ ] Eight-minute lighting cycle and blending clear/drizzle/mist/storm/fireflies/aurora.
-- [ ] DOM destinations, reduced motion, context-loss fallback, visibility pause, capped DPR and frame timing.
-- [ ] Test motion, normalization, docking bounds, fog and reachability across desktop/mobile.
+- [x] World coordinates, 6–8-screen ocean, Memory Current and 16 island silhouettes; free-order exploration.
+- [x] Pixi v8 init/teardown, ship acceleration, turning inertia, wake, sail speed and bobbing.
+- [x] Keyboard steering, click/tap to sail, mobile joystick, optional haptics, zoom, pointer cancellation and blur reset.
+- [x] Camera bounds, proximity prompt and playable arrival/departure loop; direct travel clears local fog.
+- [x] Compass, minimap, current month, honest elapsed-time placeholders, collectibles, shortcuts, map and timeline.
+- [x] Eight-minute lighting cycle and blending clear/drizzle/mist/storm/fireflies/aurora.
+- [x] DOM destinations, reduced motion, context-loss fallback, visibility pause, capped DPR and frame timing.
+- [x] Test motion, normalization, docking bounds, fog and reachability across desktop/mobile.
 
 ## 2 · Vertical slice
 

@@ -1,4 +1,10 @@
-import { StrictMode, useEffect, useSyncExternalStore, useRef } from 'react'
+import {
+  StrictMode,
+  useEffect,
+  useSyncExternalStore,
+  useRef,
+  useState,
+} from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource/alegreya/latin-600.css'
 import '@fontsource/dm-sans/latin-400.css'
@@ -10,6 +16,8 @@ import { chapters } from './content/months'
 import { Atlas } from './ui/Atlas'
 import { Chapter } from './ui/Chapter'
 import { Directory } from './ui/Directory'
+import { Sailing } from './ui/Sailing'
+import { Voyage } from './world/voyage'
 import { Icon } from './ui/Icon'
 
 function subscribe(update: () => void) {
@@ -17,6 +25,7 @@ function subscribe(update: () => void) {
   return () => window.removeEventListener('hashchange', update)
 }
 function App() {
+  const [voyage] = useState(() => new Voyage())
   const hash = useSyncExternalStore(subscribe, () => location.hash)
   const route = readRoute(hash)
   const previous = useRef(hash)
@@ -64,6 +73,8 @@ function App() {
       <main tabIndex={-1}>
         {route.page === 'atlas' ? (
           <Atlas />
+        ) : route.page === 'sail' ? (
+          <Sailing id={route.id} voyage={voyage} />
         ) : route.page === 'index' ? (
           <Directory />
         ) : (

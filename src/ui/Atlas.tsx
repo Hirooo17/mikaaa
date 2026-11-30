@@ -20,6 +20,9 @@ export function Atlas() {
           <p className="kicker">The captain’s atlas</p>
           <h1 tabIndex={-1}>The Voyage of Us</h1>
           <p className="tagline">Every memory is an island.</p>
+          <a className="brass embark" href="#/sail">
+            Take the helm
+          </a>
         </div>
         <div className="edition">
           <Icon name="compass" />

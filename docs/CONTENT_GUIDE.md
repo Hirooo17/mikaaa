@@ -28,3 +28,7 @@ config.ts models display names, ship name, separate meeting and relationship-sta
 Plan separate modules for open-sea bottles, Open When letters, quiz, soundtrack, reasons, keepsakes, future dreams, companion, cosmetics, achievements and finale as their systems arrive. Reuse letter IDs across library and bottles. Track provenance for fonts, music, photos and illustrations. Keep absent optional media silent or visibly empty.
 
 Before gift release, run `npm run validate:gift` to identify incomplete chapters and the final letter. Complete the privacy checks, add release validation for each later content type, and review the whole route on a phone. The validator is an editorial check, not hosting authorization.
+
+## Preview a harbor
+
+Choose **Sail to this harbor** in its chapter notes or select the month in the sailing destination list. The coast uses the chapter palette and weather. Landmark artwork resides in src/world/art.ts and follows registry order. Append future chapters to preserve the existing chart. No private media is needed for sailing.
