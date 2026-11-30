@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env*
+private/
+*.pem
+*service-account*.json
+playwright-report/
+test-results/
+
