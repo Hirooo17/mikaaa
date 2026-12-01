@@ -1,0 +1,241 @@
+.shore-scene {
+  --shore-line: #b3a17b;
+  color: var(--color-ink);
+  width: 100%;
+}
+.shore-mast,
+.shore-dialog-heading,
+.shore-key,
+.photo-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.shore-mast {
+  margin: 0 0 1.1rem;
+  flex-wrap: wrap;
+}
+.shore-mast h1 {
+  font-size: clamp(2.4rem, 5vw, 4.5rem);
+}
+.shore-mast button,
+.shore-dialog button {
+  min-height: 44px;
+  cursor: pointer;
+}
+.shore-plate {
+  border: 1px solid var(--shore-line);
+  padding: 3px;
+  background: #e3d2ab;
+}
+.panorama-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  cursor: grab;
+  scrollbar-color: #9b855d #e8dcbf;
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+}
+.panorama-scroll:active {
+  cursor: grabbing;
+}
+.panorama-sheet {
+  position: relative;
+  width: max(100%, 1440px);
+  aspect-ratio: 1440/510;
+  overflow: hidden;
+  user-select: none;
+  background: #91aaa1;
+}
+.harbor-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.parallax .harbor-sky {
+  transform: translateX(calc(var(--shore-scroll, 0px) * 0.22));
+}
+.parallax .harbor-bay {
+  transform: translateX(calc(var(--shore-scroll, 0px) * 0.09));
+}
+.parallax .harbor-foreground {
+  transform: translateX(calc(var(--shore-scroll, 0px) * -0.035));
+}
+.harbor-motes {
+  animation: shore-dust 7s ease-in-out infinite alternate;
+}
+@keyframes shore-dust {
+  from {
+    transform: translate(0, 0);
+    opacity: 0.3;
+  }
+  to {
+    transform: translate(12px, -12px);
+    opacity: 0.85;
+  }
+}
+.shore-pin {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+.shore-pin span {
+  display: grid;
+  place-items: center;
+  border: 1px solid #b49662;
+  outline: 2px solid #295958;
+  border-radius: 50%;
+  background: #fff2c9;
+  color: #1c4948;
+  font-size: 1.45rem;
+  line-height: 1;
+  width: 34px;
+  height: 34px;
+  box-shadow: 0 2px 5px #234a4655;
+}
+.shore-pin:hover span,
+.shore-pin:focus-visible span {
+  background: #fffcdd;
+}
+.shore-key {
+  padding: 0.5rem 0.8rem;
+  color: #524e39;
+  font-size: 0.85rem;
+}
+.shore-key span:first-child {
+  font: 600 1.15rem var(--font-display);
+}
+.shore-places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 1rem 0;
+  justify-content: flex-start;
+}
+.shore-places button {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: left;
+  background: #f8f0dc;
+  border: 1px solid var(--shore-line);
+  min-height: 46px;
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+}
+.shore-places span {
+  font-size: 1.3rem;
+  color: #785e34;
+}
+.shore-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(92vw, 520px);
+  max-height: 88svh;
+  overflow: auto;
+  background: #f8efd8;
+  color: #253f38;
+  border: 4px double #99845e;
+  padding: clamp(1.2rem, 4vw, 2rem);
+  box-shadow: 0 12px 70px #18312c66;
+}
+.shore-dialog::backdrop {
+  background: #1a3939aa;
+}
+.shore-dialog-heading {
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #b5a98c;
+  padding-bottom: 0.7rem;
+}
+.shore-dialog h2 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+}
+.shore-dialog button {
+  border: 1px solid #a18c69;
+  padding: 0.45rem 0.8rem;
+  background: #f7e8c3;
+}
+.shore-dialog p + .brass {
+  margin-top: 1rem;
+}
+.shore-draft {
+  font-size: 0.85rem;
+  color: #795c36;
+  margin-bottom: 0.7rem;
+}
+.letter-script {
+  font: 500 1.8rem/1.35 var(--font-hand);
+  min-height: 6.5rem;
+  margin-bottom: 1rem;
+}
+.shore-gallery figure {
+  margin: 0.8rem 0.25rem 1.1rem;
+  padding: 0.6rem 0.6rem 0.8rem;
+  background: #fffaf0;
+  box-shadow: 0 3px 9px #5c52332e;
+  transform: rotate(-1deg);
+  touch-action: pan-y;
+}
+.shore-gallery figure > div,
+.shore-gallery figure img {
+  aspect-ratio: 4/3;
+  width: 100%;
+  object-fit: contain;
+  background: #e2d7b9;
+}
+.shore-gallery figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font: 500 1.45rem var(--font-hand);
+  margin-top: 0.6rem;
+}
+.shore-star-art {
+  color: #af7c37;
+  text-align: center;
+  font-size: 4rem;
+  background: radial-gradient(circle, #dfc99566, transparent 60%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .harbor-motes {
+    animation: none;
+  }
+  .parallax .harbor-sky,
+  .parallax .harbor-bay,
+  .parallax .harbor-foreground {
+    transform: none;
+  }
+}
+@media (max-width: 680px) {
+  .panorama-sheet {
+    width: max(100%, 990px);
+  }
+  .shore-key {
+    align-items: start;
+    font-size: 0.75rem;
+    gap: 0.35rem;
+  }
+  .shore-key span:last-child {
+    text-align: right;
+    max-width: 54%;
+  }
+  .shore-places {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .shore-places button {
+    font-size: 0.85rem;
+    padding: 0.45rem;
+  }
+  .shore-mast .brass {
+    font-size: 0.85rem;
+  }
+}

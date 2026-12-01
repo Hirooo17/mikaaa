@@ -46,6 +46,7 @@ export function daysTogether(
   )
 }
 export class Voyage {
+  guideLight=false
   ship: Point = berth(ports[0]!)
   heading = 0
   speed = 0

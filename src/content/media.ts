@@ -1,5 +1,6 @@
 import type { Media } from './schema.ts'
 export const media: Media[] = [
+  { id:'welcome-sea',path:'/media/welcome-sea.svg',type:'image',access:'public-placeholder',alt:'An ivory-sailed cutter at lantern-lit dusk beneath a crescent moon.',caption:'Welcome waters',width:1600,height:900,provenance:'Original procedural SVG for The Voyage of Us.' },
   {
     id: 'opening-chart',
     path: '/media/chart.svg',

@@ -1,0 +1,164 @@
+.voyage-welcome {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  align-items: center;
+  width: 100%;
+  min-height: max(100svh, 36rem);
+  margin: 0;
+  padding: 5.5rem clamp(2.8rem, 9vw, 10rem);
+  overflow: clip;
+  background: linear-gradient(165deg, #17273e, #3b5868 58%, #2d525f);
+  color: #fff5dc;
+}
+.welcome-art, .welcome-shade, .welcome-frame {
+  position: absolute;
+  pointer-events: none;
+}
+.welcome-art {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 54%;
+  z-index: -3;
+}
+.welcome-shade {
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(90deg, #101e35db 0%, #15253bc9 20%, #17283d7d 40%, transparent 69%),
+    linear-gradient(0deg, #15243d60, transparent 23%);
+}
+.welcome-frame {
+  --edge: clamp(.82rem, 2.1vw, 2.4rem);
+  inset: var(--edge);
+  border: 1px solid #e0cd9d4d;
+  z-index: -1;
+}
+.welcome-frame::before, .welcome-frame::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  background:
+    linear-gradient(#eed9ad, #eed9ad) top left / 27px 1px,
+    linear-gradient(#eed9ad, #eed9ad) top left / 1px 27px,
+    linear-gradient(#eed9ad, #eed9ad) bottom right / 27px 1px,
+    linear-gradient(#eed9ad, #eed9ad) bottom right / 1px 27px;
+  background-repeat: no-repeat;
+  opacity: .64;
+}
+.welcome-frame::after { transform: scaleX(-1); }
+.welcome-settings {
+  position: absolute;
+  top: clamp(1.5rem, 3.7vw, 3.9rem);
+  right: clamp(1.5rem, 4vw, 4.3rem);
+  z-index: 2;
+  font-size: .94rem;
+}
+.welcome-settings summary {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: .55rem;
+  padding: .45rem .9rem;
+  border-radius: 2rem;
+  background: #18283cb8;
+  border: 1px solid #d5c4a57a;
+  color: #fff2cf;
+  cursor: pointer;
+  list-style: none;
+}
+.welcome-settings summary::-webkit-details-marker { display: none; }
+.welcome-options {
+  position: absolute;
+  right: 0;
+  top: calc(100% + .5rem);
+  width: max-content;
+  padding: .25rem 1.1rem;
+  background: #18293e;
+  border: 1px solid #d5c4a5a8;
+  box-shadow: 0 5px 28px #17253955;
+  border-radius: .4rem;
+}
+.welcome-options label { display: flex; gap: .8rem; align-items: center; min-height: 46px; cursor: pointer; }
+.welcome-options input { width: 1.1rem; height: 1.1rem; accent-color: #e7c88b; }
+.welcome-copy { width: fit-content; max-width: 100%; padding-bottom: 1.2rem; }
+.welcome-dedication {
+  display: flex;
+  align-items: center;
+  gap: .78rem;
+  color: #f2d7a2;
+  font: 500 clamp(1.45rem, 2.4vw, 2.15rem)/1.25 var(--font-hand);
+}
+.welcome-dedication span { font: 1.1em Georgia, serif; }
+.welcome-copy h1 {
+  margin: .8rem 0 .9rem;
+  color: #fff6de;
+  font: 600 clamp(4.8rem, 8.7vw, 9.2rem)/.89 var(--font-display);
+  letter-spacing: -.051em;
+  text-shadow: 0 4px 32px #13233747;
+}
+.welcome-copy h1 em {
+  display: block;
+  margin: .08em 0 0 .04em;
+  color: #f2d7a8;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: .89em;
+  font-weight: 400;
+  letter-spacing: -.075em;
+}
+.welcome-invitation {
+  margin-top: 1.4rem;
+  color: #fff2d9;
+  font: 600 clamp(1.2rem, 1.8vw, 1.7rem)/1.35 var(--font-display);
+}
+.welcome-actions { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; margin-top: 2rem; }
+.welcome-actions button {
+  min-height: 48px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.welcome-begin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  padding: .65rem 1.5rem;
+  border-radius: 3rem;
+  color: #28383d;
+  border: 1px solid #fff0ca;
+  background: linear-gradient(135deg, #f9dfac, #e6bc84);
+  box-shadow: inset 0 0 0 3px #f4d498, inset 0 0 0 4px #a7885e6b, 0 4px 18px #14233852;
+}
+.welcome-begin:hover { background: #ffe7b8; }
+.welcome-continue {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 2rem;
+  background: #1c3144d9;
+  color: #fff3d6;
+  padding: .5rem 1rem;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+  text-decoration-color: #cbb78e;
+}
+.voyage-welcome :is(button, summary, input):focus-visible { outline: 3px solid #fff4bc; outline-offset: 4px; }
+@media (max-width: 700px) and (orientation: portrait) {
+  .voyage-welcome { min-height: max(100svh, 41rem); align-items: start; padding: clamp(5.7rem, 14svh, 9rem) clamp(2rem, 8vw, 4rem) 2rem; }
+  .welcome-art { object-position: 72% center; }
+  .welcome-shade { background: linear-gradient(115deg, #12243ae6 0%, #142338a8 27%, #15243828 54%, transparent 74%); }
+  .welcome-copy h1 { font-size: clamp(4rem, 15vw, 6rem); }
+  .welcome-dedication { font-size: 1.5rem; }
+  .welcome-invitation { margin-top: .9rem; }
+  .welcome-actions { margin-top: 1.2rem; gap: .15rem; flex-direction: column; align-items: start; }
+  .welcome-settings { top: 1.2rem; right: 1.3rem; }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .voyage-welcome { min-height: max(100svh, 20rem); padding: 2rem 7vw; }
+  .welcome-copy { padding: 0; }
+  .welcome-copy h1 { font-size: clamp(3rem, 12vh, 4.4rem); margin: .35rem 0; }
+  .welcome-invitation { margin-top: .6rem; }
+  .welcome-actions { margin-top: .8rem; }
+  .welcome-settings { top: 1.3rem; right: 1.8rem; }
+}

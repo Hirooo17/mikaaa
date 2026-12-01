@@ -14,8 +14,11 @@ import {
 } from '../world/voyage'
 import type { Port } from '../world/voyage'
 import './sailing.css'
+import {useProgress,advance,checkpoint,restart} from '../state/progress'
+import {Guide} from './Guide'
+import {guideCopy} from '../content/guide'
 
-type Panel = 'Destinations' | 'Journal' | 'Settings'
+type Panel = 'Destinations' | 'Journal' | 'Settings' | 'Help'
 export function Sailing({
   id,
   voyage: v,
@@ -23,9 +26,12 @@ export function Sailing({
   id?: string | undefined
   voyage: Voyage
 }) {
+  const lesson=useProgress(s=>s.lesson),stars=useProgress(s=>s.stars.length)
+  const guided=lesson!=='free'
   useEffect(
     () => () => {
       v.paused = false
+      checkpoint(v)
       v.stop()
     },
     [v],
@@ -103,6 +109,9 @@ export function Sailing({
   const anchor = useCallback(() => {
     if (!v.near && !v.anchored) return
     v.anchor()
+    if(v.anchored&&v.nearest===ports[0]&&useProgress.getState().lesson==='dock'){
+      advance('dock','read');location.hash='/shore/2025-09'
+    }
     say(v.anchored ? 'Anchored at ' + v.nearest.chapter.title : 'Anchor raised')
     update()
     navigator.vibrate?.(15)
@@ -211,13 +220,14 @@ export function Sailing({
     el.style.removeProperty('--dy')
   }
   return (
-    <section className="helm" aria-label="Sailing deck">
+    <section className={'helm '+(guided?'guided '+lesson+'-step':'')} aria-label="Sailing deck">
       <div className="deck-head">
         <div>
           <p className="kicker">The Memory Current</p>
           <h1 tabIndex={-1}>Sailing waters</h1>
         </div>
         <div className="deck-actions">
+          <button onClick={()=>open('Help')}>{guideCopy.help}</button>
           {(['Destinations', 'Journal', 'Settings'] as const).map((p) => (
             <button key={p} onClick={() => open(p)}>
               {p}
@@ -227,6 +237,7 @@ export function Sailing({
       </div>
       <div className="ocean-window">
         <div ref={host} className="water-view" />
+        {guided&&<><i className="world-target ship-target"/><i className="world-target harbor-target"/></>}
         {staticMode && (
           <img
             className="still-chart"
@@ -280,6 +291,7 @@ export function Sailing({
           {v.anchored && (
             <a href={'#/chapter/' + current.chapter.id}>Chapter notes</a>
           )}
+          {v.anchored&&index===0&&<a href="#/shore/2025-09">Step ashore</a>}
         </div>
       </div>
       <div className="instruments">
@@ -359,7 +371,7 @@ export function Sailing({
       <div className="passage-log">
         {config.SHIP_NAME && <b>{config.SHIP_NAME}</b>}
         <span>Days at sea together · {days ?? 'Start date awaits'}</span>
-        <span>Stars · 0 / {ports.length}</span>
+        <span>Stars · {stars} / {ports.length}</span>
       </div>
       <dialog
         ref={dialog}
@@ -383,10 +395,11 @@ export function Sailing({
             ))}
           </div>
         )}
+        {panel==='Help'&&<button onClick={()=>{close();restart(v)}}>{guideCopy.replay}</button>}
         {panel === 'Journal' && (
           <>
             <p>Days at sea together · {days ?? 'Start date awaits'}</p>
-            <p>Collected stars · 0 / {ports.length}</p>
+            <p>Collected stars · {stars} / {ports.length}</p>
             <h3>Charted harbors</h3>
             {ports
               .filter((p) => v.seen.has(p.chapter.id))
@@ -399,6 +412,7 @@ export function Sailing({
         )}
         {panel === 'Settings' && (
           <>
+            <label><input type="checkbox" checked={useProgress.getState().sound} onChange={e=>{useProgress.setState({sound:e.target.checked});update()}}/>Ocean sound</label>
             <label>
               <input
                 type="checkbox"
@@ -406,6 +420,7 @@ export function Sailing({
                 onChange={(e) => {
                   v.stop()
                   v.stillPreference = e.target.checked
+                  useProgress.setState({still:e.target.checked})
                   setStill(e.target.checked)
                 }}
               />{' '}
@@ -438,6 +453,7 @@ export function Sailing({
           </>
         )}
       </dialog>
+      {guided&&<Guide v={v} still={staticMode}/>}
     </section>
   )
 }

@@ -40,7 +40,7 @@ describe('atlas navigation', () => {
   })
   it('recovers unknown or malformed addresses', () => {
     for (const hash of [
-      '',
+      '#/not-a-route',
       '#/oops',
       '#/chapter/unknown',
       '#/chapter/2025-09/more',

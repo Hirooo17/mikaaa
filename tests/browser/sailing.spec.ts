@@ -5,7 +5,7 @@ test('sail, anchor, visit every destination and recover the chart', async ({
 }, info) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
-  await page.goto('/')
+  await page.goto('/#/atlas')
   await page.getByRole('link', { name: 'Take the helm' }).click()
   if (info.project.name === 'portrait') {
     await expect(page.locator('.deck-help')).toContainText('Still chart mode')

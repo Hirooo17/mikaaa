@@ -1,11 +1,14 @@
 import { chapters } from '../content/months.ts'
 export type Route =
+  | {page:'welcome'} | {page:'shore'}
   | { page: 'atlas' }
   | { page: 'index' }
   | { page: 'chapter'; id: string }
   | { page: 'sail'; id?: string }
 export function readRoute(hash: string): Route {
   const value = hash.replace(/^#\/?/, '')
+  if(!value||value==='welcome')return {page:'welcome'}
+  if(value==='shore/2025-09')return {page:'shore'}
   if (value === 'index') return { page: 'index' }
   const id = value.split('/')[1]
   if (value === 'sail') return { page: 'sail' }

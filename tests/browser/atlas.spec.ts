@@ -11,7 +11,7 @@ test('browse the illustrated chart and all sixteen chapter notes', async ({
     if (!r.url().startsWith(baseURL! + '/'))
       errors.push('External request ' + r.url())
   })
-  await page.goto('/')
+  await page.goto('/#/atlas')
   await expect(
     page.getByRole('heading', { name: 'The Voyage of Us' }),
   ).toBeVisible()

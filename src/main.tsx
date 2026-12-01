@@ -1,5 +1,5 @@
 import {
-  StrictMode,
+  StrictMode, lazy,Suspense,
   useEffect,
   useSyncExternalStore,
   useRef,
@@ -20,14 +20,45 @@ import { Sailing } from './ui/Sailing'
 import { Voyage } from './world/voyage'
 import { Icon } from './ui/Icon'
 
+import {Welcome} from './ui/Welcome'
+import {Guide} from './ui/Guide'
+import {useProgress,checkpoint,restart,restore,collect,advance} from './state/progress'
+import {ports} from './world/voyage'
+const Shore=lazy(()=>import('./islands/Shore').then(m=>({default:m.Shore})))
 function subscribe(update: () => void) {
   window.addEventListener('hashchange', update)
   return () => window.removeEventListener('hashchange', update)
 }
 function App() {
-  const [voyage] = useState(() => new Voyage())
+  const [voyage] = useState(() => {const v=new Voyage();restore(v);return v})
   const hash = useSyncExternalStore(subscribe, () => location.hash)
   const route = readRoute(hash)
+  const page=route.page
+  const started=useProgress(s=>s.started),lesson=useProgress(s=>s.lesson),stars=useProgress(s=>s.stars.length),sound=useProgress(s=>s.sound), preference=useProgress(s=>s.still)
+  const still=preference??matchMedia('(prefers-reduced-motion: reduce)').matches
+  const [unlocked,unlock]=useState(false)
+  useEffect(()=>{
+    const activate=()=>unlock(true)
+    window.addEventListener('pointerdown',activate,{once:true});window.addEventListener('keydown',activate,{once:true})
+    return ()=>{window.removeEventListener('pointerdown',activate);window.removeEventListener('keydown',activate)}
+  },[])
+  useEffect(()=>{
+    if(!sound||!unlocked)return
+    let cancelled=false,stop:(()=>void)|undefined
+    import('./audio/ambience').then(({playSurf})=>{if(!cancelled)stop=playSurf(page==='shore')}).catch(()=>{})
+    return()=>{cancelled=true;stop?.()}
+  },[page,sound,unlocked])
+  useEffect(()=>{
+    if(page!=='sail'&&page!=='shore')return
+    if(page==='shore')voyage.travel(ports[0]!)
+    useProgress.setState({started:true,shore:page==='shore'})
+    const step=useProgress.getState().lesson
+    if(page==='sail'&&['read','star','celebrate'].includes(step))useProgress.setState({lesson:'approach'})
+    if(page==='shore'&&!['read','star','celebrate','free'].includes(step))useProgress.setState({lesson:'read'})
+    const save=()=>checkpoint(voyage)
+    const timer=setInterval(save,1500);window.addEventListener('pagehide',save)
+    return()=>{clearInterval(timer);window.removeEventListener('pagehide',save);save()}
+  },[page,voyage])
   const previous = useRef(hash)
   useEffect(() => {
     document.title =
@@ -38,6 +69,7 @@ function App() {
     document.querySelector('h1')?.focus({ preventScroll: true })
     window.scrollTo(0, 0)
   }, [hash])
+  if(route.page==='welcome')return <Welcome saved={started} onBegin={()=>restart(voyage)} onContinue={()=>{location.hash=useProgress.getState().shore?'/shore/2025-09':'/sail'}} still={still} onStill={()=>{voyage.stillPreference=!still;useProgress.setState({still:!still})}} sound={sound} onSound={()=>useProgress.setState({sound:!sound})}/>
   return (
     <>
       <button
@@ -46,13 +78,13 @@ function App() {
       >
         Skip to content
       </button>
-      <header>
+      <header hidden={lesson!=='free'&&(page==='sail'||page==='shore')}>
         <div className="mast">
           <a className="brand" href="#/atlas">
             <img src="/bearing.svg" alt="" />
             Voyage Atlas
           </a>
-          <nav aria-label="Atlas">
+          <nav aria-label="Atlas"><a href="#/welcome">Home</a>
             <a
               href="#/atlas"
               aria-current={route.page === 'atlas' ? 'page' : undefined}
@@ -71,7 +103,7 @@ function App() {
         </div>
       </header>
       <main tabIndex={-1}>
-        {route.page === 'atlas' ? (
+        {route.page==='shore'?<div className={'shore-enter '+(still?'still-shore':'')}><Suspense fallback={<p>Coming ashore…</p>}><Shore onRead={()=>advance('read',stars?'celebrate':'star')} onStar={collect} collected={stars>0} still={still} onLeave={()=>{location.hash='/sail'}}/></Suspense>{lesson!=='free'&&<Guide v={voyage} still={still}/>}</div>:route.page === 'atlas' ? (
           <Atlas />
         ) : route.page === 'sail' ? (
           <Sailing id={route.id} voyage={voyage} />

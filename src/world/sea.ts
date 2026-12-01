@@ -119,6 +119,13 @@ export async function mountSea(
     }
     world.scale.set(scale)
     world.position.set(-camera.x * scale, -camera.y * scale)
+    if(host.parentElement?.closest('.guided')){
+      const frame=host.parentElement
+      for(const [key,point] of [['ship',v.ship],['harbor',ports[0]!]] as const){
+        frame.style.setProperty('--'+key+'-x',clamp((point.x-camera.x)*scale,32,w-32)+'px')
+        frame.style.setProperty('--'+key+'-y',clamp((point.y-camera.y)*scale,28,h-28)+'px')
+      }
+    }
     for (const [i, island] of islands.entries()) {
       const p = ports[i]!
       island.visible =
@@ -148,6 +155,12 @@ export async function mountSea(
         .stroke({ color: 0xf7edc7, width: 1.5, alpha: 0.43 * (1 - i / 24) }),
     )
     course.clear()
+    if(v.guideLight){
+      const end=berth(ports[0]!)
+      for(let i=1;i<=12;i++){const f=((i+t*.7)%12)/12
+        course.circle(v.ship.x+(end.x-v.ship.x)*f,v.ship.y+(end.y-v.ship.y)*f+Math.sin(f*7+t)*5,3+Math.sin(f*9+t)).fill({color:0xffdc85,alpha:.85})
+      }
+    }
     if (v.target)
       course
         .circle(v.target.x, v.target.y, 12)
